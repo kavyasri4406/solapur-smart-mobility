@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SMC NEXUS "ORACLE" DESIGN SYSTEM — HYPER-MODERN V4
+   ============================================================ */
+
+@theme {
+  --font-sans: 'Outfit', 'Inter', system-ui, sans-serif;
+
+  --color-night: #020617;
+  --color-void: #000000;
+  --color-slate-950: #020617;
+
+  --color-neon-indigo: #6366f1;
+  --color-neon-blue: #3b82f6;
+  --color-cyber-amber: #f59e0b;
+  --color-crimson: #f43f5e;
+}
+
+:root {
+  --bg: #F8FAFF;
+  --surface: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.3);
+
+  --blue: #3b82f6;
+  --amber: #f59e0b;
+  --green: #10b981;
+  --rose: #f43f5e;
+  --violet: #8b5cf6;
+
+  --sidebar-w: 280px;
+  --radius: 24px;
+}
+
+[data-theme="dark"] {
+  --bg: #020617;
+  --surface: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8faff;
+  --text-secondary: #94a3b8;
+  --accent: #818cf8;
+  --accent-glow: rgba(129, 140, 248, 0.4);
+
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --green: #34d399;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+}
+
+/* ============================================================
+   BASE RESET & HYPER-DEPTH
+   ============================================================ */
+@layer base {
+  body {
+    @apply bg-[var(--bg)] text-[var(--text-primary)] font-sans min-h-screen antialiased;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(244, 63, 94, 0.1) 0%, transparent 40%);
+  }
+}
+
+/* ============================================================
+   PREMIUM GLASSMORPHISM 2.0
+   ============================================================ */
+.glass {
+  @apply backdrop-blur-2xl bg-[var(--surface)] border border-[var(--glass-border)] shadow-2xl;
+}
+
+.glass-card {
+  @apply relative overflow-hidden backdrop-blur-xl bg-[var(--surface)] border border-[var(--glass-border)] shadow-xl transition-all duration-500 rounded-[var(--radius)];
+}
+
+.glass-card::after {
+  content: "";
+  @apply absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+  @apply border-white/10;
+}
+
+/* ============================================================
+   CYBER ASSETS & ANIMATIONS
+   ============================================================ */
+.cyber-grid {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at middle, black, transparent 80%);
+}
+
+.scan-line {
+  @apply absolute inset-0 pointer-events-none overflow-hidden h-full w-full opacity-20;
+  background: linear-gradient(to bottom, transparent 0%, var(--accent) 50%, transparent 100%);
+  background-size: 100% 200%;
+  animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    background-position: 0 -200%;
+  }
+
+  to {
+    background-position: 0 200%;
+  }
+}
+
+.stat-num {
+  @apply font-black tracking-tighter;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1;
+}
+
+/* ============================================================
+   UI OVERRIDES
+   ============================================================ */
+.custom-scroll::-webkit-scrollbar {
+  @apply w-1.5;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
+
+.nav-link-active {
+  @apply bg-white/5 border-r-2 border-neon-indigo text-white;
+}
